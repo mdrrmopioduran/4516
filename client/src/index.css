@@ -1,0 +1,110 @@
+
+@import 'leaflet/dist/leaflet.css';
+
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  /* Custom Brand Colors from Image */
+  --color-brand-blue: hsl(215 85% 25%);
+  --color-brand-yellow: hsl(48 100% 50%);
+  --color-brand-red: hsl(355 90% 40%);
+  --color-brand-red-hover: hsl(355 90% 35%);
+
+  --color-background: hsl(215 85% 20%);
+  --color-foreground: hsl(0 0% 100%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(215 85% 20%);
+
+  --color-primary: hsl(48 100% 50%);
+  --color-primary-foreground: hsl(215 85% 25%);
+
+  --color-secondary: hsl(215 85% 30%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+
+  --color-muted: hsl(215 40% 90%);
+  --color-muted-foreground: hsl(215 40% 40%);
+
+  --color-accent: hsl(48 100% 50%);
+  --color-accent-foreground: hsl(215 85% 25%);
+
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+
+  --color-border: hsl(215 30% 50%);
+  --color-input: hsl(215 30% 50%);
+  --color-ring: hsl(48 100% 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    overflow-x: hidden;
+    height: 100%;
+    position: fixed;
+    width: 100%;
+  }
+  
+  body {
+    @apply font-sans antialiased bg-brand-blue text-foreground;
+    overflow-x: hidden;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    /* Enable smooth scrolling */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  }
+}
+
+@layer base {
+  /* Hide scrollbars globally while maintaining scroll functionality */
+  * {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    /* Enable touch scrolling for all elements */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+@layer utilities {
+  .marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  .marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translate(100%, 0); }
+    100% { transform: translate(-100%, 0); }
+  }
+  
+  .text-stroke {
+    -webkit-text-stroke: 1px black;
+    paint-order: stroke fill;
+  }
+}
